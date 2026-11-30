@@ -15,7 +15,7 @@ from deap import algorithms, base, creator, tools, gp
 def protectedDiv(numerator, denominator):
     ...
 
-# NUM_SAMPLE_POINTS points from -pi to pi and the target value at each one
+# 65 points from -pi to pi and the target value at each one
 def create_dataset(target_function):
     ...
 

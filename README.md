@@ -1,8 +1,8 @@
 # Genetic Algorithms and Genetic Programming in Python
 
-A steady state genetic algorithm I wrote from scratch and used on four problems, plus a genetic programming project built on DEAP that evolves maths expressions to fit a target curve. Everything is plain Python with numpy and matplotlib for the plots.
+A steady state genetic algorithm I wrote from scratch and used on three problems and a parameter sweep, plus a genetic programming project built on DEAP that evolves maths expressions to fit a target curve. The GA library is plain Python, with numpy and matplotlib for the plots, and the genetic programming uses DEAP.
 
-![Genetic programming result from a fresh run: the evolved expression in red over the target polynomial in black, best mean squared error 13.8](media/figures/gp-best-solution-vs-target-problem1.png)
+![Genetic programming result: the evolved expression in red over the target polynomial in black](media/figures/gp-best-solution-vs-target-problem1.png)
 
 ## What it does
 
@@ -17,7 +17,7 @@ The second half is symbolic regression with genetic programming. The GP grows ex
 
 ## My role
 
-Solo project. I wrote the GA library and the four scripts that use it, designed the representation and fitness function for each problem, ran the parameter sweep, and wrote and ran the GP experiments on top of DEAP. After the first round of results I improved the GA so the ASCII art and the riddle both solve fully. The details are below.
+Solo project. I wrote the GA library, which also holds the ASCII art demo, and the three scripts that use it, designed the representation and fitness function for each problem, ran the parameter sweep, and wrote and ran the GP experiments on top of DEAP. After the first round of results I improved the GA so the ASCII art and the riddle both solve fully. The details are below.
 
 ## How it works
 
@@ -59,9 +59,9 @@ This landscape is full of near misses that can trap a population, so I added a r
 
 ### Symbolic regression with genetic programming
 
-The GP uses DEAP's eaSimple loop with a population of 500, 30 generations, tournament selection of size 5, crossover probability 0.7 and mutation probability 0.3. Fitness is the mean squared error between the tree and the target over 65 evenly spaced points from minus pi to pi. Trees start one or two levels deep and are built from add, sub, mul, neg, cos, sin, a protected divide that returns 1 on a zero denominator, the constants 1 and minus 1, and a random constant between minus 1 and 1.
+The GP uses DEAP's eaSimple loop with a population of 500, 30 generations, tournament selection of size 5, crossover probability 0.7 and mutation probability 0.3. Fitness is the mean squared error between the tree and the target over 65 evenly spaced points from minus pi to pi. Trees start one or two levels deep and are built from add, sub, mul, neg, cos, sin, a protected divide that returns 1 on a zero denominator, the constants 1 and minus 1, and a random whole number constant of minus 1, 0 or 1.
 
-Every generation prints the median, mean, min, max and standard deviation of both fitness and tree size, and the run ends with three plots: the dataset, the median fitness and size over the generations, and the best tree drawn over the target. In my recorded run on the polynomial, 12,320 evaluations brought the median fitness down from about 307,586 to about 7,202 while the median tree size grew from 3 to 31 nodes.
+Every generation prints the median, mean, min, max and standard deviation of both fitness and tree size, and the run ends with three plots: the dataset, the median fitness and size over the generations, and the best tree drawn over the target. In my recorded run on the polynomial, 12,320 evaluations brought the median fitness down from about 307,586 to a low of about 7,202 at generation 28 while the median tree size grew from 3 to 31 nodes.
 
 ![Median fitness and tree size over 30 generations, both scaled to 1](media/figures/gp-median-fitness-and-size.png)
 

@@ -24,7 +24,7 @@ class RiddleGA(GeneticAlgorithm):
 
     # How far SANTA - CLAUS is from XMAS. Zero means solved. S, C and X start
     # their words, so none of them can be zero. Each one that is zero adds
-    # LEADING_ZERO_PENALTY, so a mapping with a leading zero can never score zero.
+    # large penalty (100,000), so a mapping with a leading zero can never score zero.
     def fitness(self, individual):
         ...
 

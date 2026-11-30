@@ -14,7 +14,7 @@ __pycache__/
 .venv/
 venv/
 
-# Videos stay out of the repo, they are linked from Google Drive
+# Raw videos stay out of the repo. The demo videos in media/ are added on purpose
 *.mov
 *.MOV
 *.mp4

@@ -41,7 +41,7 @@ class GeneticAlgorithm:
     def mutate(self, individual):
         ...
 
-    # Tournament selection: pick TOURNAMENT_SIZE at random and keep the best.
+    # Tournament selection: pick 3 at random and keep the best.
     # Tournament works the same whether fitness is being maximised or
     # minimised, which is why I chose it over fitness proportional selection.
     def select_one(self):
