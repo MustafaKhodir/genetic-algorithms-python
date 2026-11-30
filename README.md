@@ -95,7 +95,7 @@ Real runs of my scripts.
 
 All three with captions:
 
-https://github.com/user-attachments/assets/2f25d915-0f60-4add-9966-18b017348c3d
+https://github.com/user-attachments/assets/f56e71f5-bc1b-478f-bcf1-bdb364b8e23a
 
 The same video is in the repo as [genetic-algorithms-demo.mp4](media/demo/genetic-algorithms-demo.mp4) (57 s).
 
