@@ -1,6 +1,6 @@
 # Genetic Algorithms and Genetic Programming in Python
 
-A steady state genetic algorithm I wrote from scratch and used on three problems and a parameter sweep, plus a genetic programming project built on DEAP that evolves maths expressions to fit a target curve. The GA library is plain Python, with numpy and matplotlib for the plots, and the genetic programming uses DEAP.
+A steady state genetic algorithm I wrote from scratch and used on three problems and a parameter sweep, plus a genetic programming project built on DEAP that evolves maths expressions to fit a target curve. The GA library is plain Python, with NumPy and Matplotlib for the plots, and the genetic programming uses DEAP.
 
 ![Genetic programming result: the evolved expression in red over the target polynomial in black](media/figures/gp-best-solution-vs-target-problem1.png)
 
