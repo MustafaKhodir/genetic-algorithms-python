@@ -8,10 +8,10 @@ A steady state genetic algorithm I wrote from scratch and used on three problems
 
 The first half is my own genetic algorithm library and four things I pointed it at.
 
-- **ASCII art.** Evolves a 141 bit binary string until it matches a target picture printed 21 characters wide. Fitness is the number of bits that match.
-- **Hyperparameter sweep.** Runs the ASCII art GA with every combination of three population sizes, three crossover rates and three mutation rates (27 runs of 500 generations) and plots the fitness curves side by side.
-- **Binary optimisation demo.** Minimises the Sphere function in 10 dimensions and the Rosenbrock function in 5 dimensions, with every variable restricted to 0 or 1. Both reach the exact minimum of 0.
-- **The Santa Claus riddle.** Finds digits for the letters in SANTA minus CLAUS equals XMAS, with every letter standing for a different digit and no word starting with a zero.
+- ASCII art. Evolves a 141 bit binary string until it matches a target picture printed 21 characters wide. Fitness is the number of bits that match.
+- Hyperparameter sweep. Runs the ASCII art GA with every combination of three population sizes, three crossover rates and three mutation rates (27 runs of 500 generations) and plots the fitness curves side by side.
+- Binary optimisation demo. Minimises the Sphere function in 10 dimensions and the Rosenbrock function in 5 dimensions, with every variable restricted to 0 or 1. Both reach the exact minimum of 0.
+- The Santa Claus riddle. Finds digits for the letters in SANTA minus CLAUS equals XMAS, with every letter standing for a different digit and no word starting with a zero.
 
 The second half is symbolic regression with genetic programming. The GP grows expression trees out of add, subtract, multiply, protected divide, negate, sin, cos and small constants until the tree fits 65 sample points from a target function. There are three targets to choose from: a fifth order polynomial, a sine wave, and a quadratic with a sine term added.
 
@@ -25,9 +25,9 @@ Solo project. I wrote the GA library, which also holds the ASCII art demo, and t
 
 Every generation picks two parents, makes two children with single point crossover, mutates them, and drops them into the population. The two worst individuals fall off the end. The population is kept sorted so the best one is always at the front.
 
-- **Selection** is a tournament of three: pick three at random and keep the best. I chose tournament over fitness proportional selection because tournament works the same whether you maximise or minimise.
-- **Duplicates are rejected.** A child that is an exact copy of something already in the population is thrown away. Without this the population fills with clones of the best individual and stops exploring.
-- **Direction** is a flag. The ASCII art maximises matching bits, the functions and the riddle minimise an error.
+- Selection is a tournament of three: pick three at random and keep the best. I chose tournament over fitness proportional selection because tournament works the same whether you maximise or minimise.
+- Duplicates are rejected. A child that is an exact copy of something already in the population is thrown away. Without this the population fills with clones of the best individual and stops exploring.
+- Direction is a flag. The ASCII art maximises matching bits, the functions and the riddle minimise an error.
 
 The same class is reused for every problem. Each script only overrides the parts that differ: how a random individual is made, how fitness is scored, and how mutation and crossover work when the genes are not plain bits.
 
