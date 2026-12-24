@@ -6,7 +6,7 @@ A steady state genetic algorithm I wrote from scratch and used on three problems
 
 ## What it does
 
-The first half is my own genetic algorithm library and four things I pointed it at.
+The first half is my own genetic algorithm library and four things I used it on.
 
 - **ASCII art.** Evolves a 141 bit binary string until it matches a target picture printed 21 characters wide. Fitness is the number of bits that match.
 - **Hyperparameter sweep.** Runs the ASCII art GA with every combination of three population sizes, three crossover rates and three mutation rates (27 runs of 500 generations) and plots the fitness curves side by side.
@@ -55,7 +55,7 @@ This is a binary optimisation demo, not continuous optimisation. The individuals
 
 An individual is an ordered list of nine different digits, one per letter, with one digit left unused. Fitness is the absolute difference between SANTA minus CLAUS and XMAS, so zero means solved. S, C and X start their words, so each of them that is zero adds a penalty of 100,000, bigger than any real gap, which means a mapping with a leading zero can never score zero. To keep the digits unique, crossover copies the start of one parent and fills the rest from the other parent in order without repeats, and mutation either swaps two letters or swaps one letter for the unused digit.
 
-This landscape is full of near misses that can trap a population, so I added a restart rule: if the best score has not improved for 400 generations the population is thrown away and started again, with the best mapping seen so far kept to one side. Each attempt takes a fraction of a second, so even a dozen restarts is only a few seconds. A solved run prints the mapping and the three numbers so you can check it, for example SANTA 24804, CLAUS 15462, XMAS 9342.
+This riddle is full of near misses that can trap a population, so I added a restart rule: if the best score has not improved for 400 generations the population is thrown away and started again, with the best mapping seen so far kept to one side. Each attempt takes a fraction of a second, so even a dozen restarts is only a few seconds. A solved run prints the mapping and the three numbers so you can check it, for example SANTA 24804, CLAUS 15462, XMAS 9342.
 
 ### Symbolic regression with genetic programming
 
@@ -65,7 +65,7 @@ Every generation prints the median, mean, min, max and standard deviation of bot
 
 ![Median fitness and tree size over 30 generations, both scaled to 1](media/figures/gp-median-fitness-and-size.png)
 
-What I took from the GP runs: a bigger population is what matters most, because a small one loses diversity and extra generations stop helping, and runs with the same settings vary a fair bit because crossover and mutation are random, so one run is never enough to judge a configuration.
+What I took from the GP runs: with the generations fixed at 30, a bigger population gives a lower error, and runs with the same settings vary a fair bit because crossover and mutation are random, so one run is never enough to judge a configuration.
 
 ## Source code
 
